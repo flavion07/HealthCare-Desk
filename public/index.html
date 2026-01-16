@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Healthcare Support | NGO Concept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__content">
+      <p class="eyebrow">Jarurat Care</p>
+      <h1>Mini Healthcare Support Desk</h1>
+      <p class="lede">A lightweight helper for capturing requests and sharing quick healthcare guidance for patients, volunteers, and general supporters.</p>
+      <div class="hero__meta">
+        <span class="tag">No login</span>
+        <span class="tag">Fast to deploy</span>
+        <span class="tag">Rule-based assistant</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card" aria-labelledby="form-title">
+      <div class="card__header">
+        <h2 id="form-title">Submit a Support Request</h2>
+        <p class="muted">Tell us how we can help. We route and summarize requests for the team.</p>
+      </div>
+      <form id="support-form" novalidate>
+        <div class="grid">
+          <label>
+            <span>Name</span>
+            <input type="text" name="name" placeholder="Full name" required />
+            <small class="error" data-error-for="name"></small>
+          </label>
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" placeholder="you@example.com" required />
+            <small class="error" data-error-for="email"></small>
+          </label>
+        </div>
+        <div class="grid">
+          <label>
+            <span>Role</span>
+            <select name="role" required>
+              <option value="">Select a role</option>
+              <option value="Patient">Patient</option>
+              <option value="Volunteer">Volunteer</option>
+              <option value="General Support">General Support</option>
+            </select>
+            <small class="error" data-error-for="role"></small>
+          </label>
+          <label>
+            <span>Message / Issue</span>
+            <textarea name="message" rows="4" placeholder="Describe the need or offer to help" required></textarea>
+            <small class="error" data-error-for="message"></small>
+          </label>
+        </div>
+        <button type="submit" class="button" aria-live="polite">Send Request</button>
+        <p id="form-status" class="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="chatbot-title">
+      <div class="card__header">
+        <h2 id="chatbot-title">Quick FAQ Assistant</h2>
+        <p class="muted">Rule-based helper that matches keywords to share rapid guidance. Try: “fever”, “first aid”, “stress”.</p>
+      </div>
+      <div class="chatbot">
+        <div id="chat-window" class="chat-window" aria-live="polite"></div>
+        <form id="chat-form" class="chat-input" autocomplete="off">
+          <input id="chat-question" name="question" type="text" placeholder="Ask a quick question" required />
+          <button type="submit" class="button button--ghost">Ask</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="recent-title">
+      <div class="card__header">
+        <h2 id="recent-title">Recent Submissions (in-memory)</h2>
+        <p class="muted">Stored only while the server runs. Useful for quick triage during demos.</p>
+      </div>
+      <ul id="recent-list" class="recent-list" aria-live="polite"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built for a healthcare NGO concept. Data stays in-memory; do not submit real patient details.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

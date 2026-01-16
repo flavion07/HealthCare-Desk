@@ -1,0 +1,16 @@
+{
+  "name": "mini-healthcare-support",
+  "version": "0.1.0",
+  "description": "Concept-level mini healthcare support web app for an NGO",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "keywords": ["healthcare", "ngo", "support", "concept"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
